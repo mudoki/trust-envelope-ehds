@@ -1,0 +1,8 @@
+# R6: Which duties attach to the grant, and until when must they remain checkable?
+ASK {
+  ?env a te:TrustEnvelope ; odrl:hasPolicy ?pol .
+  ?pol odrl:permission ?p .
+  ?p odrl:duty ?d ; odrl:constraint ?c .
+  ?d odrl:action ?action .
+  ?c odrl:leftOperand odrl:dateTime ; odrl:rightOperand ?until .
+}

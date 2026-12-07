@@ -1,0 +1,11 @@
+# R1: Under which GDPR Art. 6.1 basis and Art. 9.2 condition, for which purpose,
+#     and over which scoped data was this exchange granted?
+ASK {
+  ?env a te:TrustEnvelope ; odrl:hasPolicy ?pol .
+  ?pol dpv:hasLegalBasis ?b6 , ?b9 .
+  FILTER(STRSTARTS(STR(?b6), "https://w3id.org/dpv/legal/eu/gdpr#A6-1"))
+  FILTER(STRSTARTS(STR(?b9), "https://w3id.org/dpv/legal/eu/gdpr#A9-2"))
+  ?pol odrl:permission ?p .
+  FILTER NOT EXISTS { ?pol odrl:permission ?q .
+    FILTER NOT EXISTS { ?q odrl:target ?t ; odrl:constraint ?c . ?c odrl:leftOperand odrl:purpose } }
+}

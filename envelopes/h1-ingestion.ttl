@@ -1,0 +1,40 @@
+# H1: vault ingestion.
+# The manufacturer, as Data Act data holder, makes glucose readings available to the
+# user. Route (a): Data Act Art. 3.1 direct access by design, or Art. 4.1 where direct
+# access is not possible; the user stores the readings in a vault they run.
+# Requirement exercised: R3 (disclosing party and Data Act route).
+
+ex:envelope-h1 a te:TrustEnvelope ;
+    dcterms:issued "2026-03-01T08:00:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-glucose-readings ;
+    odrl:hasPolicy ex:policy-h1 ;
+    te:provenance ex:dataProvenance-h1 , ex:policyProvenance-h1 ;
+    te:sign ex:signedEnvelope-h1 .
+
+ex:dataProvenance-h1 a te:DataProvenance ;
+    te:sender ex:glucoco-manufacturer ;                 # R3: disclosing party
+    dpv:hasDataSubject ex:alice ;
+    te:sign ex:signedDataProvenance-h1 .
+
+ex:policyProvenance-h1 a te:PolicyProvenance ;
+    te:recipient ex:alice ;
+    te:rightsHolder ex:alice ;
+    te:sign ex:signedPolicyProvenance-h1 .
+
+ex:policy-h1 a odrl:Agreement ;
+    odrl:uid ex:policy-h1 ;
+    dpv:hasLegalBasis ex:DataAct-A3-1 ;                 # R3: route (a), direct access by design
+    odrl:permission [
+        odrl:assigner ex:glucoco-manufacturer ;
+        odrl:assignee ex:alice ;
+        odrl:action   odrl:use ;
+        odrl:target   ex:alice-glucose-readings ;
+        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand dpv:ServiceProvision ] ] .
+
+ex:DataAct-A3-1 a dpv:LegalBasis ; skos:broader ex:DataAct-RouteA ;
+    rdfs:label "Data Act Art. 3.1, direct access by design"@en .
+ex:DataAct-A4-1 a dpv:LegalBasis ; skos:broader ex:DataAct-RouteA ;
+    rdfs:label "Data Act Art. 4.1, access on request where direct access is not possible"@en .
+ex:DataAct-A5-1 a dpv:LegalBasis ; skos:broader ex:DataAct-RouteB ;
+    rdfs:label "Data Act Art. 5.1, making data available to a third party at the user's request"@en .

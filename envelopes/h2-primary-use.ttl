@@ -1,0 +1,42 @@
+# H2: primary use.
+# The GP reads the vault-held readings and record copy to inform a consultation.
+# Requirements exercised: R1 (Art. 6.1 basis, Art. 9.2 condition, purpose, minimisation)
+# and R2 (which right of access produced the vault-held copy).
+# Illustrative bases for a GP in a public health system: GDPR Art. 6.1(e) with the
+# condition of Art. 9.2(h); a private practice could rely on Art. 6.1(b) instead.
+
+ex:envelope-h2 a te:TrustEnvelope ;
+    dcterms:issued "2026-03-20T10:30:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-glucose-readings-30d , ex:alice-record-copy ;
+    odrl:hasPolicy ex:policy-h2 ;
+    te:provenance ex:dataProvenance-h2 , ex:policyProvenance-h2 ;
+    te:sign ex:signedEnvelope-h2 .
+
+ex:dataProvenance-h2 a te:DataProvenance ;
+    te:sender ex:vault-alice ;
+    dpv:hasDataSubject ex:alice ;
+    ext:rightsExercise ex:access-2026-03-11 ;           # R2, proposed
+    te:sign ex:signedDataProvenance-h2 .
+
+ex:access-2026-03-11 a dpv:RightExerciseActivity ;
+    dcterms:date "2026-03-11"^^xsd:date ;
+    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 .              # both rights exercised
+
+ex:policyProvenance-h2 a te:PolicyProvenance ;
+    te:recipient ex:gp-practice ;
+    te:rightsHolder ex:alice ;
+    te:sign ex:signedPolicyProvenance-h2 .
+
+ex:policy-h2 a odrl:Agreement ;
+    odrl:uid ex:policy-h2 ;
+    dpv:hasLegalBasis eu-gdpr:A6-1-e , eu-gdpr:A9-2-h ;  # R1
+    odrl:permission [
+        odrl:assigner ex:vault-alice ;
+        odrl:assignee ex:gp-practice ;
+        odrl:action   odrl:read ;
+        odrl:target   ex:alice-glucose-readings-30d ;    # R1: minimisation, last 30 days only
+        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand ex:ProvisionOfCare ] ] .
+
+ex:ProvisionOfCare a dpv:Purpose ; skos:broader dpv:ServiceProvision ;
+    rdfs:comment "Provision of health care, GDPR Art. 9.2(h)."@en .

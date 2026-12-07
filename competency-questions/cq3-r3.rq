@@ -1,0 +1,7 @@
+# R3: Who disclosed the data, and by which Data Act route (a: Art. 3.1/4.1, b: Art. 5)?
+ASK {
+  ?env a te:TrustEnvelope ; te:provenance ?dp ; odrl:hasPolicy ?pol .
+  ?dp a te:DataProvenance ; te:sender ?sender .
+  ?pol dpv:hasLegalBasis ?b . ?b skos:broader ?route .
+  FILTER(?route IN (ex:DataAct-RouteA, ex:DataAct-RouteB))
+}

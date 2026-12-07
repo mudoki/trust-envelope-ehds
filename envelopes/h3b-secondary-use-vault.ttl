@@ -1,0 +1,71 @@
+# H3b: secondary use, forward-looking variant (beyond the EHDS as enacted).
+# The individual's vault releases the permit-scoped part of its data to the institution
+# directly. The EHDS gives a vault no role here (natural persons are exempt from health
+# data holder duties, Art. 50.1(a)), so this release needs a basis of its own; we use
+# explicit consent, GDPR Art. 6.1(a) with Art. 9.2(a), alongside the permit's scope.
+# Requirements exercised: R1, R2, R4, R5, R6. This is the envelope shown in Listing 1.
+
+ex:envelope-42 a te:TrustEnvelope ;
+    dcterms:issued "2026-04-02T09:00:00Z"^^xsd:dateTime ;
+    dpv:hasData ex:alice-glucose-readings ;
+    odrl:hasPolicy ex:grant-88 ;
+    te:provenance ex:dataProvenance-42 , ex:policyProvenance-42 ;
+    te:sign ex:signedEnvelope-42 .
+
+ex:dataProvenance-42 a te:DataProvenance ;
+    te:sender ex:vault-alice ;
+    dpv:hasDataSubject ex:alice ;
+    ext:rightsExercise ex:access-2026-03-11 ;           # R2, proposed
+    te:sign ex:signedDataProvenance-42 .
+
+ex:access-2026-03-11 a dpv:RightExerciseActivity ;
+    dcterms:date "2026-03-11"^^xsd:date ;
+    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 .
+
+ex:policyProvenance-42 a te:PolicyProvenance ;
+    te:recipient ex:research-institution ;
+    te:rightsHolder ex:alice ;
+    prov:wasDerivedFrom ex:permit-HDAB-2026-014 ;        # R5: EHDS Art. 68 permit
+    ext:request ex:request-88 ;                          # R4, proposed
+    te:sign ex:signedPolicyProvenance-42 .
+
+ex:request-88 a odrl:Request ;                           # R4: as asked
+    odrl:uid ex:request-88 ;
+    dpv:hasLegalBasis eu-ehds:A67 ;
+    odrl:permission [
+        odrl:assignee ex:research-institution ;
+        odrl:action   odrl:use ;
+        odrl:target   ex:alice-glucose-readings ;
+        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ;
+                          odrl:rightOperand dpv:ResearchAndDevelopment ] ] .
+
+ex:grant-88 a odrl:Agreement ;                           # R5: as granted
+    odrl:uid ex:grant-88 ;
+    dpv:hasLegalBasis eu-gdpr:A6-1-a , eu-gdpr:A9-2-a , eu-ehds:A68 ;   # R1
+    odrl:permission [
+        odrl:assigner ex:vault-alice ;
+        odrl:assignee ex:research-institution ;
+        odrl:action   odrl:use ;
+        odrl:target   ex:alice-glucose-readings ;
+        ext:stage     ext:Evaluation ;                   # R5, proposed
+        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+                          odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
+                        [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;
+                          odrl:rightOperand "2027-03-11"^^xsd:date ] ;
+        odrl:duty [ a odrl:Duty ; odrl:action odrl:inform ] ,              # R6
+                  [ a odrl:Duty ; odrl:action ext:honourRetraction ] ] ;   # R6, proposed action
+    odrl:prohibition [
+        odrl:assignee ex:research-institution ;
+        odrl:action   odrl:distribute ;
+        odrl:target   ex:alice-glucose-readings ] .
+
+ex:glycaemic-instability-algorithm a dpv:Purpose ;
+    skos:broader dpv:ResearchAndDevelopment ;
+    rdfs:comment "Training, testing and evaluation of an algorithm flagging glycaemic instability, EHDS Art. 53.1(e)(ii)."@en .
+
+ex:permit-HDAB-2026-014 a prov:Entity ;
+    prov:wasAttributedTo ex:hdab-be ;
+    dcterms:valid "2027-03-11"^^xsd:date ;
+    rdfs:comment "Data permit issued under EHDS Art. 68."@en .
+
+ext:Evaluation a skos:Concept ; skos:prefLabel "Evaluation"@en .

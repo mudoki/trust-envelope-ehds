@@ -1,8 +1,7 @@
-# R4: Which request preceded the grant, under which EHDS provision, stating which purpose?
+# R4: Which request preceded the grant, stating which purpose?
 ASK {
   ?env a te:TrustEnvelope ; te:provenance ?pp .
-  ?pp a te:PolicyProvenance ; ext:request ?req .
-  ?req a odrl:Request ; dpv:hasLegalBasis eu-ehds:A67 ;
-       odrl:permission ?p . ?p odrl:constraint ?c .
+  ?pp a te:PolicyProvenance ; te-legal:request ?req .
+  ?req a sotw:EvaluationRequest ; sotw:context ?c .
   ?c odrl:leftOperand odrl:purpose ; odrl:rightOperand ?requested .
 }

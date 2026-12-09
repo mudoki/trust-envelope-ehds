@@ -1,5 +1,6 @@
 @prefix ex:      <https://example.org/> .
-@prefix ext:     <https://github.com/mudoki/trust-envelope-ehds#> .
+@prefix te-legal: <https://w3id.org/trustenvelope/legal/eu#> .
+@prefix sotw:    <https://w3id.org/force/sotw#> .
 @prefix te:      <https://w3id.org/trustenvelope#> .
 @prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
 @prefix dpv:     <https://w3id.org/dpv#> .

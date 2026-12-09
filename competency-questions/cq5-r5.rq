@@ -2,8 +2,8 @@
 ASK {
   ?env a te:TrustEnvelope ; te:provenance ?pp ; odrl:hasPolicy ?pol .
   ?pp a te:PolicyProvenance ; prov:wasDerivedFrom ?permit .
-  ?pol dpv:hasLegalBasis eu-ehds:A68 ; odrl:permission ?p .
-  ?p odrl:constraint ?c1 , ?c2 ; ext:stage ?stage .
+  ?pol odrl:permission ?p .
+  ?p odrl:constraint ?c1 , ?c2 ; te-legal:stage ?stage .
   ?c1 odrl:leftOperand odrl:purpose ; odrl:rightOperand ?granted .
   ?c2 odrl:leftOperand odrl:dateTime ; odrl:rightOperand ?until .
 }

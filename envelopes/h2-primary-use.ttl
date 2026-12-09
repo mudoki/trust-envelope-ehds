@@ -15,7 +15,7 @@ ex:envelope-h2 a te:TrustEnvelope ;
 ex:dataProvenance-h2 a te:DataProvenance ;
     te:sender ex:vault-alice ;
     dpv:hasDataSubject ex:alice ;
-    ext:rightsExercise ex:access-2026-03-11 ;           # R2, proposed
+    te-legal:rightsExercise ex:access-2026-03-11 ;           # R2, proposed
     te:sign ex:signedDataProvenance-h2 .
 
 ex:access-2026-03-11 a dpv:RightExerciseActivity ;
@@ -29,13 +29,14 @@ ex:policyProvenance-h2 a te:PolicyProvenance ;
 
 ex:policy-h2 a odrl:Agreement ;
     odrl:uid ex:policy-h2 ;
-    dpv:hasLegalBasis eu-gdpr:A6-1-e , eu-gdpr:A9-2-h ;  # R1
     odrl:permission [
         odrl:assigner ex:vault-alice ;
         odrl:assignee ex:gp-practice ;
         odrl:action   odrl:read ;
         odrl:target   ex:alice-glucose-readings-30d ;    # R1: minimisation, last 30 days only
-        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+        odrl:constraint [ odrl:leftOperand dpv:LegalBasis ; odrl:operator odrl:isAllOf ;
+                          odrl:rightOperand eu-gdpr:A6-1-e , eu-gdpr:A9-2-h ] ,   # R1
+                        [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                           odrl:rightOperand ex:ProvisionOfCare ] ] .
 
 ex:ProvisionOfCare a dpv:Purpose ; skos:broader dpv:ServiceProvision ;

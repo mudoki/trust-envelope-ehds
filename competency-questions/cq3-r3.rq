@@ -2,6 +2,6 @@
 ASK {
   ?env a te:TrustEnvelope ; te:provenance ?dp ; odrl:hasPolicy ?pol .
   ?dp a te:DataProvenance ; te:sender ?sender .
-  ?pol dpv:hasLegalBasis ?b . ?b skos:broader ?route .
+  ?pol dpv:hasApplicableLaw ?b . ?b skos:broader ?route .
   FILTER(?route IN (ex:DataAct-RouteA, ex:DataAct-RouteB))
 }

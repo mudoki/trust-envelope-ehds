@@ -22,29 +22,27 @@ ex:dataProvenance-h3a a te:DataProvenance ;
 ex:policyProvenance-h3a a te:PolicyProvenance ;
     te:recipient ex:research-institution ;
     prov:wasDerivedFrom ex:permit-HDAB-2026-014 ;        # R5: the permit
-    ext:request ex:application-88 ;                      # R4, proposed
+    te-legal:request ex:application-88 ;                      # R4, proposed
     te:sign ex:signedPolicyProvenance-h3a .
 
-ex:application-88 a odrl:Request ;                       # R4: as asked
-    odrl:uid ex:application-88 ;
-    dpv:hasLegalBasis eu-ehds:A67 ;                      # access application
-    odrl:permission [
-        odrl:assignee ex:research-institution ;
-        odrl:action   odrl:use ;
-        odrl:target   ex:cohort-dataset-014 ;
-        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ;
-                          odrl:rightOperand dpv:ResearchAndDevelopment ] ] .
+ex:application-88 a sotw:EvaluationRequest ;             # R4: as asked, EHDS Art. 67 application
+    sotw:requestingParty ex:research-institution ;
+    sotw:requestedAction odrl:use ;
+    sotw:requestedTarget ex:cohort-dataset-014 ;
+    sotw:context [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ;
+                   odrl:rightOperand dpv:ResearchAndDevelopment ] .
 
 ex:grant-h3a a odrl:Agreement ;                          # R5: as granted
     odrl:uid ex:grant-h3a ;
-    dpv:hasLegalBasis eu-ehds:A68 , eu-gdpr:A6-1-e , eu-gdpr:A9-2-j ;
     odrl:permission [
         odrl:assigner ex:hdab-be ;
         odrl:assignee ex:research-institution ;
         odrl:action   odrl:use ;
         odrl:target   ex:cohort-dataset-014 ;
-        ext:stage     ext:Training ;                     # R5, proposed
-        odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
+        te-legal:stage te-legal:Training ;                # R5, proposed
+        odrl:constraint [ odrl:leftOperand dpv:LegalBasis ; odrl:operator odrl:isAllOf ;
+                          odrl:rightOperand eu-gdpr:A6-1-e , eu-gdpr:A9-2-j ] ,   # R1
+                        [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                           odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
                         [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;
                           odrl:rightOperand "2027-03-11"^^xsd:date ] ;
@@ -63,6 +61,6 @@ ex:permit-HDAB-2026-014 a prov:Entity ;
     dcterms:valid "2027-03-11"^^xsd:date ;
     rdfs:comment "Data permit issued under EHDS Art. 68."@en .
 
-ext:Training   a skos:Concept ; skos:prefLabel "Training"@en .
-ext:Testing    a skos:Concept ; skos:prefLabel "Testing"@en .
-ext:Evaluation a skos:Concept ; skos:prefLabel "Evaluation"@en .
+te-legal:Training   a skos:Concept ; skos:prefLabel "Training"@en .
+te-legal:Testing    a skos:Concept ; skos:prefLabel "Testing"@en .
+te-legal:Evaluation a skos:Concept ; skos:prefLabel "Evaluation"@en .

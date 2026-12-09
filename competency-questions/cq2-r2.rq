@@ -1,7 +1,7 @@
 # R2: Which right of access (GDPR Art. 15, EHDS Art. 3, or both) produced the disclosed copy?
 ASK {
   ?env a te:TrustEnvelope ; te:provenance ?dp .
-  ?dp a te:DataProvenance ; ext:rightsExercise ?act .
+  ?dp a te:DataProvenance ; te-legal:rightsExercise ?act .
   ?act a dpv:RightExerciseActivity ; dpv:hasRight ?r .
   FILTER(?r IN (eu-gdpr:A15, eu-ehds:A3))
 }

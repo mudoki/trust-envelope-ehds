@@ -1,11 +1,11 @@
 """Run the competency questions (one per requirement R1-R6) against the envelopes,
-once as written and once with every proposed ext: term removed (core model only).
+once as written and once with every proposed te-legal: term removed (core model only).
 Usage: python run.py [envelopes_dir]"""
 import sys, pathlib, rdflib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ENV = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "envelopes"
-EXT = "https://github.com/mudoki/trust-envelope-ehds#"
+EXT = "https://w3id.org/trustenvelope/legal/eu#"
 PREFIXES = (ENV / "prefixes.ttl").read_text()
 
 # Which requirement each hand-off has to answer (Sect. 4 of the paper).

@@ -23,7 +23,7 @@ ex:policyProvenance-h1 a te:PolicyProvenance ;
 
 ex:policy-h1 a odrl:Agreement ;
     odrl:uid ex:policy-h1 ;
-    dpv:hasLegalBasis ex:DataAct-A3-1 ;                 # R3: route (a), direct access by design
+    dpv:hasApplicableLaw ex:DataAct-A3-1 ;                 # R3: route (a), direct access by design
     odrl:permission [
         odrl:assigner ex:glucoco-manufacturer ;
         odrl:assignee ex:alice ;
@@ -32,9 +32,9 @@ ex:policy-h1 a odrl:Agreement ;
         odrl:constraint [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                           odrl:rightOperand dpv:ServiceProvision ] ] .
 
-ex:DataAct-A3-1 a dpv:LegalBasis ; skos:broader ex:DataAct-RouteA ;
+ex:DataAct-A3-1 a skos:Concept ; skos:broader ex:DataAct-RouteA ;
     rdfs:label "Data Act Art. 3.1, direct access by design"@en .
-ex:DataAct-A4-1 a dpv:LegalBasis ; skos:broader ex:DataAct-RouteA ;
+ex:DataAct-A4-1 a skos:Concept ; skos:broader ex:DataAct-RouteA ;
     rdfs:label "Data Act Art. 4.1, access on request where direct access is not possible"@en .
-ex:DataAct-A5-1 a dpv:LegalBasis ; skos:broader ex:DataAct-RouteB ;
+ex:DataAct-A5-1 a skos:Concept ; skos:broader ex:DataAct-RouteB ;
     rdfs:label "Data Act Art. 5.1, making data available to a third party at the user's request"@en .

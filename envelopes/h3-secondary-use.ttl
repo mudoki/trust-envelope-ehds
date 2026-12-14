@@ -48,8 +48,10 @@ ex:grant-88 a odrl:Agreement ;                           # R5: as granted
         odrl:action   odrl:use ;
         odrl:target   ex:alice-research-data ;
         te-legal:stage te-legal:Evaluation ;              # R5, proposed
-        odrl:constraint [ odrl:leftOperand dpv:LegalBasis ; odrl:operator odrl:isAllOf ;
-                          odrl:rightOperand eu-gdpr:A6-1-a , eu-gdpr:A9-2-a ] ,   # R1
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A6-1-a ] ,                  # R1, Art. 6.1 basis
+                        [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A9-2-a ] ,                  # R1, Art. 9.2 condition
                         [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                           odrl:rightOperand ex:glycaemic-instability-algorithm ] ,
                         [ odrl:leftOperand odrl:dateTime ; odrl:operator odrl:lteq ;

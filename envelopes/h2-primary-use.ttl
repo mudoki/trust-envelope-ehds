@@ -34,8 +34,10 @@ ex:policy-h2 a odrl:Agreement ;
         odrl:assignee ex:gp-practice ;
         odrl:action   odrl:read ;
         odrl:target   ex:alice-glucose-readings-30d ;    # R1: minimisation, last 30 days only
-        odrl:constraint [ odrl:leftOperand dpv:LegalBasis ; odrl:operator odrl:isAllOf ;
-                          odrl:rightOperand eu-gdpr:A6-1-e , eu-gdpr:A9-2-h ] ,   # R1
+        odrl:constraint [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A6-1-e ] ,                  # R1, Art. 6.1 basis
+                        [ odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ;
+                          odrl:rightOperand eu-gdpr:A9-2-h ] ,                  # R1, Art. 9.2 condition
                         [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:eq ;
                           odrl:rightOperand ex:ProvisionOfCare ] ] .
 

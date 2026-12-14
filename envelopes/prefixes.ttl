@@ -4,6 +4,7 @@
 @prefix te:      <https://w3id.org/trustenvelope#> .
 @prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
 @prefix dpv:     <https://w3id.org/dpv#> .
+@prefix dpv-odrl: <https://w3id.org/dpv/mappings/odrl#> .
 @prefix eu-gdpr: <https://w3id.org/dpv/legal/eu/gdpr#> .
 @prefix eu-ehds: <https://w3id.org/dpv/legal/eu/ehds#> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .

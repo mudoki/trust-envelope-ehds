@@ -2,16 +2,13 @@
 
 Companion material for Trusted Data Exchanges Across Regulatory Boundaries: Extending Trust Envelopes for Health Data under the GDPR, Data Act and EHDS, 21st IFIP Summer School on Privacy and Identity Management, Leuven, 2026 (Sect. 5.3).
 
-sequence-diagram.pdf: message sequence for the secondary-use hand-off (H3b), moved out of the paper for space
-
 ## Envelopes
 
 | File                                    | Hand-off                                                      | Disclosing party        | Requirements it must answer |
 | --------------------------------------- | ------------------------------------------------------------- | ----------------------- | --------------------------- |
 | `envelopes/h1-ingestion.ttl`            | H1, device data into the vault (Data Act Art. 3.1)            | Manufacturer            | R3                          |
 | `envelopes/h2-primary-use.ttl`          | H2, the GP reads from the vault                               | Vault                   | R1, R2                      |
-| `envelopes/h3a-secondary-use-spe.ttl`   | H3a, secondary use as the EHDS is enacted                     | Health Data Access Body | R1, R4, R5, R6              |
-| `envelopes/h3b-secondary-use-vault.ttl` | H3b, forward-looking: the vault releases directly (Listing 1) | Vault                   | R1, R2, R4, R5, R6          |
+| `envelopes/h3-secondary-use.ttl` | H3, the vault releases to a research institution on consent (Listing 1) | Vault | R1, R2, R4, R5, R6 |
 
 Shared prefixes are in `envelopes/prefixes.ttl`. Core terms follow the
 [Trust Envelope specification](https://w3id.org/trustenvelope); `te-legal:` terms are the paper's proposed extensions (Sect. 5.1), under the namespace `https://w3id.org/trustenvelope/legal/eu#`, which will resolve once the vocabulary is published there.

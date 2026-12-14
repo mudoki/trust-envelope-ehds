@@ -12,8 +12,7 @@ PREFIXES = (ENV / "prefixes.ttl").read_text()
 APPLIES = {
     "h1-ingestion.ttl":            ["R3"],
     "h2-primary-use.ttl":          ["R1", "R2"],
-    "h3a-secondary-use-spe.ttl":   ["R1", "R4", "R5", "R6"],
-    "h3b-secondary-use-vault.ttl": ["R1", "R2", "R4", "R5", "R6"],
+    "h3-secondary-use.ttl":        ["R1", "R2", "R4", "R5", "R6"],
 }
 sparql_prefixes = "\n".join(
     "PREFIX " + l.split()[1] + " " + l.split()[2] for l in PREFIXES.splitlines() if l.startswith("@prefix"))

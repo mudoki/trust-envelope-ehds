@@ -10,6 +10,8 @@ Companion material for Trusted Data Exchanges Across Regulatory Boundaries: Exte
 | `envelopes/h2-primary-use.ttl`          | H2, the GP reads from the vault                               | Vault                   | R1, R2                      |
 | `envelopes/h3-secondary-use.ttl` | H3, the vault releases to a research institution on consent (Listing 1) | Vault | R1, R2, R4, R5, R6 |
 
+`sequence-diagram.pdf`: message sequence of the secondary-use hand-off (H3), Sect. 5.3.
+
 Shared prefixes are in `envelopes/prefixes.ttl`. Core terms follow the
 [Trust Envelope specification](https://w3id.org/trustenvelope); `te-legal:` terms are the paper's proposed extensions (Sect. 5.1), under the namespace `https://w3id.org/trustenvelope/legal/eu#`, which will resolve once the vocabulary is published there.
 Requests follow the evaluation request model of the ODRL evaluator (`sotw:`, https://w3id.org/force/sotw). Legal bases are ODRL constraints with `dpv:LegalBasis` as left operand.

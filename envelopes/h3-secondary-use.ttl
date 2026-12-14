@@ -5,10 +5,16 @@
 
 ex:envelope-42 a te:TrustEnvelope ;
     dcterms:issued "2026-04-02T09:00:00Z"^^xsd:dateTime ;
-    dpv:hasData ex:alice-glucose-readings ;
+    dpv:hasData ex:alice-research-data ;
     odrl:hasPolicy ex:grant-88 ;
     te:provenance ex:dataProvenance-42 , ex:policyProvenance-42 ;
     te:sign ex:signedEnvelope-42 .
+
+# What is released: the readings, which came in through the Data Act (H1),
+# and the part of the GP's record relevant to the model, from the copy the
+# individual obtained under GDPR Art. 15 and EHDS Art. 3.
+ex:alice-glucose-readings odrl:partOf ex:alice-research-data .
+ex:alice-record-extract odrl:partOf ex:alice-research-data .
 
 ex:dataProvenance-42 a te:DataProvenance ;
     te:sender ex:vault-alice ;
@@ -18,7 +24,8 @@ ex:dataProvenance-42 a te:DataProvenance ;
 
 ex:access-2026-03-11 a dpv:RightExerciseActivity ;
     dcterms:date "2026-03-11"^^xsd:date ;
-    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 .
+    dpv:hasRight eu-gdpr:A15 , eu-ehds:A3 ;
+    dpv:hasData ex:alice-record-extract .
 
 ex:policyProvenance-42 a te:PolicyProvenance ;
     te:recipient ex:research-institution ;
@@ -26,10 +33,10 @@ ex:policyProvenance-42 a te:PolicyProvenance ;
     te-legal:request ex:request-88 ;                          # R4, proposed
     te:sign ex:signedPolicyProvenance-42 .
 
-ex:request-88 a sotw:EvaluationRequest ;                 # R4: as asked.
+ex:request-88 a sotw:EvaluationRequest ;                 # R4: as asked
     sotw:requestingParty ex:research-institution ;
     sotw:requestedAction odrl:use ;
-    sotw:requestedTarget ex:alice-glucose-readings ;
+    sotw:requestedTarget ex:alice-research-data ;
     sotw:context [ odrl:leftOperand odrl:purpose ; odrl:operator odrl:isA ;
                    odrl:rightOperand dpv:ResearchAndDevelopment ] .
 
@@ -39,7 +46,7 @@ ex:grant-88 a odrl:Agreement ;                           # R5: as granted
         odrl:assigner ex:vault-alice ;
         odrl:assignee ex:research-institution ;
         odrl:action   odrl:use ;
-        odrl:target   ex:alice-glucose-readings ;
+        odrl:target   ex:alice-research-data ;
         te-legal:stage te-legal:Evaluation ;              # R5, proposed
         odrl:constraint [ odrl:leftOperand dpv:LegalBasis ; odrl:operator odrl:isAllOf ;
                           odrl:rightOperand eu-gdpr:A6-1-a , eu-gdpr:A9-2-a ] ,   # R1
@@ -52,7 +59,7 @@ ex:grant-88 a odrl:Agreement ;                           # R5: as granted
     odrl:prohibition [
         odrl:assignee ex:research-institution ;
         odrl:action   odrl:distribute ;
-        odrl:target   ex:alice-glucose-readings ] .
+        odrl:target   ex:alice-research-data ] .
 
 ex:glycaemic-instability-algorithm a dpv:Purpose ;
     skos:broader dpv:ResearchAndDevelopment ;

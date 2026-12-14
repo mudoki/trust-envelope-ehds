@@ -1,12 +1,12 @@
 # Companion material
 
-Companion material for Trusted Data Exchanges Across Regulatory Boundaries: Extending Trust Envelopes for Health Data under the GDPR, Data Act and EHDS, 21st IFIP Summer School on Privacy and Identity Management, Leuven, 2026 (Sect. 5.3).
+Companion material for Trusted Data Exchanges Across Regulatory Boundaries: Extending Trust Envelopes for Health Data under the GDPR, Data Act and EHDS, 21st IFIP Summer School on Privacy and Identity Management, Leuven, 2026 (Sect. 5.2 and Listing 1).
 
 ## Envelopes
 
 | File                                    | Hand-off                                                      | Disclosing party        | Requirements it must answer |
 | --------------------------------------- | ------------------------------------------------------------- | ----------------------- | --------------------------- |
-| `envelopes/h1-ingestion.ttl`            | H1, device data into the vault (Data Act Art. 3.1)            | Manufacturer            | R3                          |
+| `envelopes/h1-ingestion.ttl`            | H1, the manufacturer makes the readings available on request (Data Act Art. 4.1)            | Manufacturer            | R3                          |
 | `envelopes/h2-primary-use.ttl`          | H2, the GP reads from the vault                               | Vault                   | R1, R2                      |
 | `envelopes/h3-secondary-use.ttl` | H3, the vault releases to a research institution on consent (Listing 1) | Vault | R1, R2, R4, R5, R6 |
 

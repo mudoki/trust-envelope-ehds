@@ -1,7 +1,7 @@
 # H1: vault ingestion.
 # The manufacturer, as Data Act data holder, makes glucose readings available to the
-# user. Route (a): Data Act Art. 3.1 direct access by design, or Art. 4.1 where direct
-# access is not possible; the user stores the readings in a vault they run.
+# user on request, Data Act Art. 4.1, route (a). The user stores them in a vault they run.
+# Under Art. 3.1 the readings come from the device itself, with no data holder disclosing them.
 # Requirement exercised: R3 (disclosing party and Data Act route).
 
 ex:envelope-h1 a te:TrustEnvelope ;
@@ -23,7 +23,7 @@ ex:policyProvenance-h1 a te:PolicyProvenance ;
 
 ex:policy-h1 a odrl:Agreement ;
     odrl:uid ex:policy-h1 ;
-    dpv:hasApplicableLaw ex:DataAct-A3-1 ;                 # R3: route (a), direct access by design
+    dpv:hasApplicableLaw ex:DataAct-A4-1 ;              # R3: route (a), on request
     odrl:permission [
         odrl:assigner ex:glucoco-manufacturer ;
         odrl:assignee ex:alice ;

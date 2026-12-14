@@ -13,7 +13,7 @@ Companion material for Trusted Data Exchanges Across Regulatory Boundaries: Exte
 `sequence-diagram.pdf`: message sequence of the secondary-use hand-off (H3), Sect. 5.3.
 
 Shared prefixes are in `envelopes/prefixes.ttl`. Core terms follow the
-[Trust Envelope specification](https://w3id.org/trustenvelope); `te-legal:` terms are the paper's proposed extensions (Sect. 5.1), under the namespace `https://w3id.org/trustenvelope/legal/eu#`, which will resolve once the vocabulary is published there.
+[Trust Envelope specification](https://w3id.org/trustenvelope); `te-legal:` terms are the paper's proposed extensions (Sect. 5.1), under the namespace `https://w3id.org/trustenvelope/legal/eu#`, which will resolve once the vocabulary is published there. Until then, the terms are defined in vocab/te-legal.ttl, the file proposed to the Trust Envelope specification.
 Requests follow the evaluation request model of the ODRL evaluator (`sotw:`, https://w3id.org/force/sotw). Legal bases are ODRL constraints with `dpv:LegalBasis` as left operand.
 Signatures are placeholders.
 

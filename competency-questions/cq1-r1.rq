@@ -3,9 +3,10 @@
 ASK {
   ?env a te:TrustEnvelope ; odrl:hasPolicy ?pol .
   ?pol odrl:permission ?p .
-  ?p odrl:constraint ?lb6 , ?lb9 .
-  ?lb6 odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ; odrl:rightOperand ?b6 .
-  ?lb9 odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:eq ; odrl:rightOperand ?b9 .
+  ?p odrl:constraint ?lb .
+  ?lb odrl:leftOperand dpv-odrl:LegalBasis ; odrl:operator odrl:isAllOf ; odrl:rightOperand ?list .
+  ?list <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/<http://www.w3.org/1999/02/22-rdf-syntax-ns#first> ?b6 .
+  ?list <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/<http://www.w3.org/1999/02/22-rdf-syntax-ns#first> ?b9 .
   FILTER(STRSTARTS(STR(?b6), "https://w3id.org/dpv/legal/eu/gdpr#A6-1"))
   FILTER(STRSTARTS(STR(?b9), "https://w3id.org/dpv/legal/eu/gdpr#A9-2"))
   FILTER NOT EXISTS { ?pol odrl:permission ?q .

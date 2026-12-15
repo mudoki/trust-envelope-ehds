@@ -2,6 +2,6 @@
 ASK {
   ?env a te:TrustEnvelope ; te:provenance ?pp .
   ?pp a te:PolicyProvenance ; te-legal:request ?req .
-  ?req a sotw:EvaluationRequest ; sotw:context ?c .
-  ?c odrl:leftOperand odrl:purpose ; odrl:rightOperand ?requested .
+  ?req a sotw:EvaluationRequest ; sotw:requestParameter ?param .
+  ?param sotw:describesFeature odrl:purpose ; sotw:value ?requested .
 }
